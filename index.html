@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Controller Inputs</title>
+		<link rel="stylesheet" href="styles.css" />
+	</head>
+	<body>
+		<section>
+			<div>
+				<div class="textarea-container">
+					<textarea id="lblt" style="margin-top: 16px" rows="2"></textarea>
+					<textarea id="lstick" style="margin-top: 32px" rows="2"></textarea>
+					<textarea id="dpad" style="margin-top: 24px" rows="4"></textarea>
+				</div>
+
+				<div id="image-container">
+					<img src="controller.png" />
+					<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500">
+						<path id="lblt-line" d="M 135,105 L 110,65 L 0,65" />
+						<path id="rbrt-line" d="M 365,105 L 390,65 L 500,65" />
+
+						<path id="lstick-line" d="M 105,182 L 0,182" />
+						<path id="abxy-line" d="M 405,182 L 500,182" />
+
+						<path id="dpad-line" d="M 165,275 L 140,310 L 0,310" />
+						<path id="rstick-line" d="M 330,270 L 355,310 L 500,310" />
+
+						<path id="center-line" d="M 250,220 L 250,420" />
+					</svg>
+					<textarea id="center" rows="2"></textarea>
+				</div>
+
+				<div class="textarea-container">
+					<textarea id="rbrt" style="margin-top: 16px" rows="2"></textarea>
+					<textarea id="abxy" style="margin-top: 16px" rows="4"></textarea>
+					<textarea id="rstick" style="margin-top: 16px" rows="2"></textarea>
+				</div>
+			</div>
+
+			<button id="mode">View</button>
+		</section>
+	</body>
+
+	<script>
+		const allTextareas = document.querySelectorAll('textarea');
+		const modeButton = document.querySelector('#mode');
+		let editMode = true;
+
+		modeButton.addEventListener('click', () => {
+			editMode = !editMode;
+			modeButton.innerHTML = editMode ? 'View' : 'Edit';
+
+			if (editMode) {
+				allTextareas.forEach((textarea) => {
+					textarea.classList.remove('invisible');
+					document
+						.querySelector(`#${textarea.id}-line`)
+						.classList.remove('invisible');
+				});
+			} else {
+				allTextareas.forEach((textarea) => {
+					if (!textarea.value) {
+						textarea.classList.add('invisible');
+						document
+							.querySelector(`#${textarea.id}-line`)
+							.classList.add('invisible');
+					}
+				});
+			}
+		});
+	</script>
+</html>
